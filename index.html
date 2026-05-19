@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard | Async API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <div>
+                <p class="label">Практична робота 10.2 · Варіант 2</p>
+                <h1>Weather Dashboard</h1>
+                <p class="subtitle">
+                    Async/await, Fetch API, try/catch, Promise.all, геолокація, кешування та JSON.
+                </p>
+            </div>
+
+            <div class="unit-switcher">
+                <span>Одиниці</span>
+                <button id="celsiusBtn" class="active">°C</button>
+                <button id="fahrenheitBtn">°F</button>
+            </div>
+        </header>
+
+        <section class="settings-panel">
+            <div class="api-box">
+                <label>
+                    OpenWeather API Key
+                    <input id="apiKeyInput" type="password" placeholder="Встав API key">
+                </label>
+                <button id="saveApiKeyBtn">Зберегти ключ</button>
+            </div>
+
+            <div class="search-box">
+                <label>
+                    Місто
+                    <input id="cityInput" type="text" value="Kyiv">
+                </label>
+                <button id="loadCityBtn">Завантажити погоду</button>
+                <button id="geoBtn" class="secondary">Моя геолокація</button>
+            </div>
+        </section>
+
+        <section id="messageBox" class="message hidden"></section>
+
+        <section id="loadingBox" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Завантаження даних погоди...</p>
+        </section>
+
+        <section class="dashboard-grid">
+            <section class="weather-card current-weather">
+                <div class="card-title">
+                    <div>
+                        <h2>Поточна погода</h2>
+                        <p id="currentCity">Місто не завантажено</p>
+                    </div>
+                    <img id="weatherIcon" class="weather-icon" alt="Weather icon">
+                </div>
+
+                <div class="temperature">
+                    <span id="temperature">--</span>
+                    <small id="unitLabel">°C</small>
+                </div>
+
+                <div class="weather-details">
+                    <div>
+                        <span>Опис</span>
+                        <strong id="weatherDescription">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Вологість</span>
+                        <strong id="humidity">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Вітер</span>
+                        <strong id="windSpeed">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Відчувається як</span>
+                        <strong id="feelsLike">--</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="weather-card forecast-card">
+                <div class="card-title">
+                    <div>
+                        <h2>5-денний прогноз</h2>
+                        <p>Прогноз згрупований по днях</p>
+                    </div>
+                </div>
+
+                <div id="forecastList" class="forecast-list"></div>
+            </section>
+        </section>
+
+        <section class="weather-card">
+            <div class="card-title row">
+                <div>
+                    <h2>Порівняння міст</h2>
+                    <p>Дані завантажуються паралельно через Promise.all.</p>
+                </div>
+                <button id="loadCompareBtn">Оновити міста</button>
+            </div>
+
+            <div class="cities-input">
+                <input id="citiesInput" type="text" value="Kyiv,Lviv,Odesa,Kharkiv,Vinnytsia">
+                <small>Введи 3–5 міст через кому</small>
+            </div>
+
+            <div id="citiesGrid" class="cities-grid"></div>
+        </section>
+
+        <section class="weather-card">
+            <div class="card-title">
+                <div>
+                    <h2>Журнал запитів</h2>
+                    <p>Тут видно кеш, HTTP-запити, помилки та fallback.</p>
+                </div>
+            </div>
+
+            <div id="logBox" class="log-box"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
